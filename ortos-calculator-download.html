@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калкулатор за ресто в евро - Orto's</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background-color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .header {
+            background-color: #ffffff;
+            border-bottom: 4px solid #C1430B;
+            padding: 1.5rem 1rem;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-family: 'Arial Black', Arial, sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #C1430B;
+            letter-spacing: -2px;
+        }
+
+        .page-title {
+            color: #6b7280;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 1rem;
+        }
+
+        .info-banner {
+            background-color: #FFF5F0;
+            border-left: 4px solid #C1430B;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .info-icon {
+            color: #C1430B;
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        .info-text {
+            flex: 1;
+        }
+
+        .info-text p {
+            color: #1f2937;
+            font-weight: 500;
+        }
+
+        .info-text .subtitle {
+            color: #6b7280;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+
+        .calculator-card {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f3f4f6;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: bold;
+            color: #374151;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            border: 2px solid #d1d5db;
+            border-radius: 0.25rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-field:focus {
+            border-color: #C1430B;
+        }
+
+        .input-suffix {
+            position: absolute;
+            right: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.125rem;
+            font-weight: bold;
+            color: #9ca3af;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 1rem 2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: none;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-size: 0.875rem;
+        }
+
+        .btn-primary {
+            background-color: #C1430B;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #A03609;
+        }
+
+        .btn-secondary {
+            background-color: #e5e7eb;
+            color: #374151;
+        }
+
+        .btn-secondary:hover {
+            background-color: #d1d5db;
+        }
+
+        .result-box {
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            border: 2px solid;
+        }
+
+        .result-success {
+            background-color: #FFF5F0;
+            border-color: #C1430B;
+        }
+
+        .result-error {
+            background-color: #fef2f2;
+            border-color: #fca5a5;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .result-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .result-label {
+            color: #374151;
+            font-weight: 600;
+        }
+
+        .result-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1f2937;
+        }
+
+        .result-divider {
+            height: 1px;
+            background-color: #C1430B;
+            opacity: 0.3;
+            margin: 1.25rem 0;
+        }
+
+        .result-highlight {
+            background-color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.25rem;
+            border: 2px solid #C1430B;
+        }
+
+        .result-highlight .result-value {
+            font-size: 2rem;
+            color: #C1430B;
+        }
+
+        .error-message {
+            text-align: center;
+            color: #991b1b;
+            font-weight: bold;
+            font-size: 1.125rem;
+        }
+
+        .footer {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1rem 3rem;
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        .footer p {
+            margin: 0.5rem 0;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 640px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .result-row {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: flex-start;
+            }
+
+            .result-highlight {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">orto's®</div>
+            <div class="page-title">Калкулатор за ресто в евро</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="info-banner">
+            <div class="info-icon">ℹ</div>
+            <div class="info-text">
+                <p>Фиксиран курс: <strong>1 EUR = 1.95583 BGN</strong></p>
+                <p class="subtitle">Официален курс за въвеждане на еврото в България</p>
+            </div>
+        </div>
+
+        <div class="calculator-card">
+            <h1 class="card-title">Изчисляване на ресто</h1>
+
+            <div class="input-group">
+                <label class="input-label">Сума от клиента (лева)</label>
+                <div class="input-wrapper">
+                    <input type="number" id="amountBGN" class="input-field" step="0.01" placeholder="0.00">
+                    <span class="input-suffix">лв</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">Цена на стоката (евро)</label>
+                <div class="input-wrapper">
+                    <input type="number" id="priceEUR" class="input-field" step="0.01" placeholder="0.00">
+                    <span class="input-suffix">EUR</span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="calculateChange()">
+                    🖩 Изчисли
+                </button>
+                <button class="btn btn-secondary" onclick="resetForm()">
+                    Изчисти
+                </button>
+            </div>
+
+            <div id="resultBox" class="hidden"></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© Orto's - Магазини за ортопедични обувки и стелки</p>
+        <p>София • Пловдив • Варна • Бургас</p>
+    </div>
+
+    <script>
+        var EXCHANGE_RATE = 1.95583;
+
+        document.getElementById('amountBGN').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                calculateChange();
+            }
+        });
+        
+        document.getElementById('priceEUR').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                calculateChange();
+            }
+        });
+
+        function calculateChange() {
+            var amountBGN = parseFloat(document.getElementById('amountBGN').value);
+            var priceEUR = parseFloat(document.getElementById('priceEUR').value);
+            var resultBox = document.getElementById('resultBox');
+
+            if (isNaN(amountBGN) || isNaN(priceEUR) || amountBGN <= 0 || priceEUR < 0) {
+                showError('Моля, въведете валидни суми');
+                return;
+            }
+
+            var amountInEUR = amountBGN / EXCHANGE_RATE;
+            var change = amountInEUR - priceEUR;
+
+            if (change < 0) {
+                showError('Недостатъчна сума! Нужни са още ' + Math.abs(change).toFixed(2) + ' EUR');
+                return;
+            }
+
+            showSuccess(amountInEUR.toFixed(2), change.toFixed(2));
+        }
+
+        function showError(message) {
+            var resultBox = document.getElementById('resultBox');
+            resultBox.className = 'result-box result-error';
+            resultBox.innerHTML = '<div class="error-message">' + message + '</div>';
+        }
+
+        function showSuccess(amountInEUR, change) {
+            var resultBox = document.getElementById('resultBox');
+            resultBox.className = 'result-box result-success';
+            resultBox.innerHTML = '<div class="result-row">' +
+                '<span class="result-label">Сума в евро:</span>' +
+                '<span class="result-value">€ ' + amountInEUR + '</span>' +
+                '</div>' +
+                '<div class="result-divider"></div>' +
+                '<div class="result-row">' +
+                '<span class="result-label">Ресто за връщане:</span>' +
+                '<div class="result-highlight">' +
+                '<span class="result-value">€ ' + change + '</span>' +
+                '</div>' +
+                '</div>';
+        }
+
+        function resetForm() {
+            document.getElementById('amountBGN').value = '';
+            document.getElementById('priceEUR').value = '';
+            document.getElementById('resultBox').className = 'hidden';
+            document.getElementById('resultBox').innerHTML = '';
+        }
+    </script>
+</body>
+</html>
